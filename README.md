@@ -1,7 +1,7 @@
 # GlazMarkets
 Built and shipped a real-time financial intelligence platform solo, delivering market-moving events from 100+ SEC, wire and macro sources within 15 seconds of release.
 
-[LinkedIn](https://rb.gy/qgy1on)
+[LinkedIn](https://www.linkedin.com/in/roberto-lozano-7a4239198/)
 
 ---
 
