@@ -76,15 +76,44 @@ The pipeline read the full release, tagged the ticker, classified sentiment and 
 
 TypeScript monorepo · Next.js 14 · React · Tailwind · Node.js · PostgreSQL · Prisma · Redis · BullMQ · Claude API (Sonnet for enrichment, Haiku as fallback) · deployed across Railway, Vercel, and Cloudflare
 
-~480 commits, 500+ production deployments, built and run hands-off over roughly 5 months.
+~480 commits, 500+ production deployments, built and run solo over roughly 5 months.
 
 <img width="2870" height="1726" alt="image" src="https://github.com/user-attachments/assets/5314689d-d7c1-42f1-ba33-3b44c1199d3c" />
 
 *Development history, private repository: 479 commits, 500+ deployments, solo contributor, 99.4% TypeScript.*
 
 
+## Unit Economics and the Decision to Wind Down
+
+| Monthly, at wind-down | |
+|---|---|
+| Paying subscribers | 8 (4 from Meta ads, 4 organic) |
+| Price | $29/month |
+| Revenue | $232 |
+| Operating cost (Claude API, Railway, Vercel) | ~$1,200 |
+| Monthly deficit | ~$968 |
+
+| Customer acquisition | |
+|---|---|
+| Meta ads spend | ~$200 |
+| Paying customers from ads | 4 (of 8 total) |
+| Blended CAC (all 8 customers) | ~$25, payback under 1 month |
+| Paid CAC (ad-sourced customers only) | ~$50, payback under 2 months |
+
+**Break-even:** about 42 subscribers at $29 (roughly 5x the paying base), or about $150/month per subscriber at 8.
+
+**Acquisition worked; scale didn't.** Customers were cheap to win: even counting only the ad-sourced ones, they paid back their acquisition cost in under two months. I use the paid CAC for planning, because organic signups don't grow with ad spend. The problem was the cost structure: almost all of the $1,200 was fixed. Ingesting and AI-processing 100+ sources in real time costs the same with 8 users as with 80, because AI spend scaled with items processed, not with subscribers.
+
+That left three levers, and none closed the gap solo:
+- **Price.** $150/month was far above the $29 price point I had validated with users.
+- **Cost per item.** Prompt caching and a template bypass for Form 4 filings had already cut AI cost. Going further meant dropping sources, and coverage was the product.
+- **Users.** About 34 more paying subscribers. At a $50 CAC that's roughly $1,700 of ad spend, but a CAC measured on 4 customers is directional, not proven at scale, and the deficit would keep running while the base grew, with no outside funding.
+
+Rather than keep subsidizing usage indefinitely, I made the call to conclude the project.
+
+*Revenue, subscriber count and ad spend are measured; operating cost is approximate from monthly invoices; break-even figures are calculated from those.*
+
 ## Lessons Learned
-The product kept improving with more data and a small but real paying user base, but the economics never closed. At the end, running it cost roughly $1,200/month (Claude API usage, Railway, Vercel), while 8 users converted to a $29/month subscription after their trial, about $232/month in revenue. Closing that gap solo, without outside funding, would have meant either a materially higher price point, a lower AI cost per item processed, or roughly five times the paying user base I'd built after several months running it myself. Rather than keep subsidizing usage indefinitely, I made the call to conclude the project.
 
 Running solo also meant catching infrastructure limits myself. I hit a Postgres storage ceiling from months of high-volume ingestion and added capacity monitoring after the fact, a gap a team's on-call rotation usually closes before you do.
 
